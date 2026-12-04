@@ -1,5 +1,5 @@
-# CLI-приветствие на typer
 import typer
+from rich import print as rprint
 
 def main(
     name: str,
@@ -9,11 +9,10 @@ def main(
     """
     Говорит "Привет" пользователю, опционально используя фамилию и формальный стиль.
     """
-    # Стиль приветствия: формальный или обычный
     if formal:
-        print(f"Добрый день, {name} {lastname}!")
+        rprint(f"[bold green]Добрый день, {name} {lastname}![/bold green]")
     else:
-        print(f"Привет, {name}!")
+        rprint(f"[bold cyan]Привет, {name}![/bold cyan]")
 
 if __name__ == "__main__":
     typer.run(main)
