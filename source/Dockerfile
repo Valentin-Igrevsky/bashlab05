@@ -1,14 +1,11 @@
 FROM python:3.11-slim AS builder
 WORKDIR /hello
 COPY requirements.txt .
-RUN pip install --upgrade pip && pip wheel --wheel-dir=/wheels -r requirements.txt
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
-FROM python:3.11-slim 
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 WORKDIR /hello
-COPY --from=builder /wheels /wheels 
-COPY requirements.txt .
-RUN pip install --no-index --find-links=/wheels -r requirements.txt
+COPY --from=builder /install /usr/local
 COPY hello.py .
-
-ENV PYTHONUNBUFFERED=1
-CMD ["python", "hello.py"]
+CMD ["python", "hello.py", "World"]
